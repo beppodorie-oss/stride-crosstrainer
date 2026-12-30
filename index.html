@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111713">
+  <meta name="description" content="Dein persönliches Crosstrainer-Trainingstagebuch">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/app-icon.svg">
+  <link rel="icon" href="assets/app-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Stride – Dein Training</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DEIN TRAININGSTAGEBUCH</p>
+        <h1>Stride<span>.</span></h1>
+      </div>
+      <div class="date-pill" id="todayLabel">Heute</div>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow" id="statusEyebrow">BEREIT WENN DU ES BIST</p>
+        <h2 id="heroTitle">Kleine Schritte.<br>Große Veränderung.</h2>
+        <p class="muted" id="heroSubtitle">Dein nächstes Training wartet auf dich.</p>
+      </div>
+      <div class="hero-cat" aria-hidden="true">
+        <img src="assets/beppo.webp" alt="">
+      </div>
+      <div class="timer" id="timer" hidden>00:00:00</div>
+      <button class="primary-button" id="startButton">Start drücken <span>↗</span></button>
+      <button class="stop-button" id="stopButton" hidden>Training beenden</button>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card card"><span class="stat-icon">◷</span><p>Gesamtzeit</p><strong id="totalTime">0 <small>Std.</small></strong></article>
+      <article class="stat-card card"><span class="stat-icon">◆</span><p>Einheiten</p><strong id="sessionCount">0</strong></article>
+      <article class="stat-card card"><span class="stat-icon">✦</span><p>Diese Woche</p><strong id="weekTime">0 <small>Min.</small></strong></article>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">DEINE SAMMLUNG</p><h2>Achievements</h2></div><span class="count-pill" id="achievementCount">0 / 8</span></div>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">DEIN WEG</p><h2>Letzte Trainings</h2></div></div>
+      <div class="history-list card" id="historyList"><div class="empty-state">Noch keine Einheiten. Dein erster Eintrag wartet! 💚</div></div>
+    </section>
+
+    <footer><span>Made for you & Beppo & Dorie</span><span>2027 · STRIDE</span></footer>
+  </main>
+
+  <dialog id="durationDialog" class="duration-dialog">
+    <form method="dialog" id="durationForm">
+      <p class="eyebrow">GUT GEMACHT!</p>
+      <h2>Wie lange warst du drauf?</h2>
+      <p class="muted">Du kannst die automatisch gemessene Zeit anpassen.</p>
+      <div class="duration-inputs">
+        <label>Minuten<input id="durationMinutes" type="number" min="0" max="999" value="20" required></label>
+        <label>Sekunden<input id="durationSeconds" type="number" min="0" max="59" value="0" required></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="quiet-button" value="cancel">Abbrechen</button>
+        <button class="primary-button" id="saveSession" value="save">Speichern ✓</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
